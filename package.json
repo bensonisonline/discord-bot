@@ -3,8 +3,24 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "dev": "bun run --watch app/index.ts",
+    "build": "bun build app/index.ts --target bun --outdir ./dist",
+    "start": "bun dist/index.js",
+    "migrate": "bun drizzle-kit migrate --config drizzle.config.ts",
+    "generate": "bun drizzle-kit generate --config drizzle.config.ts"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.10",
+    "discord.js": "^14.21.0",
+    "dotenv": "^17.2.1",
+    "drizzle-orm": "^0.44.4"
+  },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^24.2.1",
+    "chalk": "^5.5.0",
+    "drizzle-kit": "^0.31.4"
   },
   "peerDependencies": {
     "typescript": "^5"
